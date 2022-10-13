@@ -118,7 +118,85 @@ M --> WS : Response
 
 ### Structure of the architecture
 
-For modelling the structure of the architecture, we used Sequence diagrams. Sequence diagrams can be used to illustrate the behaviour of different components, and provide a basic understanding of the general flow of the application or component.
+```plantuml
+@startuml
+left to right direction
+
+interface "List Users" as listUsers
+interface "Create User" as createUser
+interface "View User" as viewUser
+interface "Modify User" as modifyUser
+
+interface "Login" as login
+
+interface "Create Listing" as createListing
+interface "List Listings" as listListing
+interface "Buy Listing" as buyListing
+interface "Comment" as comment
+
+component "deCaff marketplace system" as deCaff {
+  portin p1
+  portin p2
+  portin p3
+  portin p4
+  portin p5
+  portin p6
+  portin p7
+  portin p8
+  portin p9
+  together {
+    component ListingManager
+    component UserManager
+    circle "Permissions" as permission
+    circle "Get ID" as getid
+  }
+  together {
+    component UserDb
+    component ListingDb
+    component Dashboard
+  }
+}
+
+
+listUsers -- p1
+createUser -- p2
+viewUser -- p3
+modifyUser -- p4
+login -- p5
+createListing -- p6
+listListing -- p7
+buyListing -- p8
+comment -- p9
+
+
+UserManager -u- permission
+ListingManager -d-( permission
+
+UserManager -u- getid
+ListingManager -d-( getid
+
+p1 -- UserManager
+p2 -- UserManager
+p3 -- UserManager
+p4 -- UserManager
+
+p5 -- ListingManager
+p6 -- ListingManager
+p7 -- ListingManager
+p8 -- ListingManager
+p9 -- ListingManager
+
+UserManager ..> UserDb
+ListingManager ..> ListingDb
+UserManager ..> Dashboard
+ListingManager ..> Dashboard
+
+@enduml
+```
+
+### Behaviour of the architecture
+
+For modelling the behaviour of the architecture, we used Sequence diagrams. Sequence diagrams can be used to illustrate the behaviour of different components, and provide a basic understanding of the general flow of the application or component.
 
 The system has three distinct behavioural differences, depending on who's viewing the applciation:
 
@@ -218,8 +296,6 @@ end
 ```
 
 _Interactions of an Admin_
-
-### Behaviour of the architecture
 
 #### User table
 
