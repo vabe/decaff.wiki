@@ -26,23 +26,10 @@ The system has three different type of User entities: User, Logged-in User and A
 
 The system must be accessible remotely and the processing service must only be accessible over a remote HTTP(S) protocol.
 
-```plantuml
-@startuml
-left to right direction
-"Admin" as Admin
-"Logged-in User" as LoggedInUser
-User --> (list Listings)
-User --> (view Listing)
-LoggedInUser --> (upload Listing)
-LoggedInUser --> (comment on Listing)
-Admin --> (modify resource)
-Admin --> (delete resource)
-(modify resource) --> (Listing)
-(modify resource) --> (User details)
-(delete resource) --> (Listing)
-(delete resource) --> (User details)
-@enduml
-```
+![use-case-1](https://user-images.githubusercontent.com/3056548/195996139-e0e2744d-6c51-4076-b743-cd38dbd715cc.png)  
+![use-case-2](https://user-images.githubusercontent.com/3056548/195996141-ebde1271-2c39-418f-b71f-b77e878c8b65.png)  
+![use-case-3](https://user-images.githubusercontent.com/3056548/195996142-3888cf76-6618-495d-b711-0343bb1bd02f.png)
+
 
 ### Security requirements and goals
 
