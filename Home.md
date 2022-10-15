@@ -149,6 +149,11 @@ In order to meet security requirements, multiple security functionalities must b
 
 ### Structure of the architecture
 
+![image](https://user-images.githubusercontent.com/49696952/196004610-baff92f5-de3b-4e6d-b964-1f808bf0f3f3.png)
+
+<details>
+<summary>Structure of the architecture code</summary>
+
 ```plantuml
 @startuml
 left to right direction
@@ -224,6 +229,8 @@ ListingManager ..> Dashboard
 
 @enduml
 ```
+
+</details>
 
 ### Behaviour of the architecture
 
