@@ -342,9 +342,11 @@ end
 ![image](https://user-images.githubusercontent.com/49696952/196002430-4c0833d7-1f29-49f2-9af8-b7529f6d391c.png)
 
 _Comment on listing flow_
+
 <details>
 <summary>Comment on listing flow code</summary>
-``` plantuml
+
+```plantuml
 @startuml
 -> Marketplace: Comment
 Marketplace -> Usermanager: is authenticated?
