@@ -242,7 +242,7 @@ The system has three distinct behavioural differences, depending on who's viewin
 2. **Logged-in Users** -in addition to all the options a User is allowed to do- can create new Listings and comment on existing ones.
 3. **Admins** on top of all the Logged-in User privileges, Admins can modify and delete both Listings and Users.
 
-_Authentication flow_
+#### Authentication flow
 
 ![image](https://user-images.githubusercontent.com/49696952/196003478-fee8abdb-e402-4121-9d8b-1b0605cef090.png)
 
@@ -295,7 +295,7 @@ deactivate Dashboard
 
 </details>
 
-_Listing upload flow_
+#### Listing upload flow
 
 ![seq-upload-listing](https://user-images.githubusercontent.com/3056548/195998612-98d09cec-fdcc-4f46-8d3c-52324eafe3cc.png)
 
@@ -344,7 +344,7 @@ end
 
 </details>
 
-_Buy listing flow_
+#### Buy listing flow
 
 ![image](https://user-images.githubusercontent.com/49696952/196002996-65d334a5-d83f-4f4c-9185-30ffe9b53282.png)
 
@@ -398,7 +398,7 @@ end
 
 </details>
 
-_Comment on listing flow_
+#### Comment on listing flow
 
 ![image](https://user-images.githubusercontent.com/49696952/196002905-7c946df5-00e2-4242-a4c8-e467074a77b7.png)
 
@@ -464,7 +464,7 @@ end
 
 </details>
 
-_Admin modify or delete listing_
+#### Admin modify or delete listing
 
 ![](https://www.plantuml.com/plantuml/png/ZPB1JiKW44NtynNp0yJzYz6dUKlVqWyWPLf9A2GmBFJh9SME6bZCXeJEkVToCxqMjfdh7i0yuPilxEDsjz5kb2zueq1C3_Va_FfvJk4_rMJlXR9eV45R-OCY-yKokMS0i84n9ku3Zdq0W8X_jMPyWQZ4xX0z6ZEGb7FA01GAYKAVCsQeMgRilrh5th0sG1DsZ7KztExZO8appvUEKdGmBEY4RwyNN7rq6FhzTp5hgkrpJn9ucYFqyL1LZSuhpC-xaFCIi_zIslHSHPR--QKk2vMYC1LqRYlpdpt9SMr7tSCt)
 
@@ -530,7 +530,7 @@ end
 
 </details>
 
-_Admin modify or delete user_
+#### Admin modify or delete user
 
 ![](https://www.plantuml.com/plantuml/png/ZPB1QiGW48RlynI-GEXzAUqMSjrZ7y34IIiO1HqBxTDNPi5DCqEQ72J2Dv_pZruBsKnr3J2ycFU2-MQZ_S1yCIC697ow9UUNRrCBPh0p-IzBk0LXyxzN-69ifK-CvETMvbvr0u0DP6AYEqtnJWEOzctrEtylwGTmnVCm_CKmvvG1C1Ji-CaJfDsXba68z4cax7_Q69ZMD3m9dlM_hV7cH5wt-YXaHjZUc3i821WTA9SzJXUp-EYK5p9EZvjTKctCev5n4YrqZ0ESoCRmaP8t8XIZlKgcaG-VOJKQjtFKmjaifSupbdAawemUI1wXb-WNsvThM-eQVW40)
 
