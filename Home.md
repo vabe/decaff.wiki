@@ -459,16 +459,68 @@ end
 
 TODO: add Admin workflow
 
-_Interactions of an Admin_
+_Admin modify or delete listing_
 
-TODO: add image
+![](https://www.plantuml.com/plantuml/png/ZPB1JiKW44NtynNp0yJzYz6dUKlVqWyWPLf9A2GmBFJh9SME6bZCXeJEkVToCxqMjfdh7i0yuPilxEDsjz5kb2zueq1C3_Va_FfvJk4_rMJlXR9eV45R-OCY-yKokMS0i84n9ku3Zdq0W8X_jMPyWQZ4xX0z6ZEGb7FA01GAYKAVCsQeMgRilrh5th0sG1DsZ7KztExZO8appvUEKdGmBEY4RwyNN7rq6FhzTp5hgkrpJn9ucYFqyL1LZSuhpC-xaFCIi_zIslHSHPR--QKk2vMYC1LqRYlpdpt9SMr7tSCt)
 
 <details>
-<summary>text summary</summary>
+<summary>Admin modify or delete listing code flow</summary>
 
 ```plantuml
-TODO: add uml code here
+@startuml
+-> ListingManager: Delete/Modify Listing
+ListingManager-> UserManager: is authenticated?
 
+
+alt not authetnicated
+
+    UserManager--> ListingManager: not authenticated
+    <-- ListingManager: error
+
+else authenticated
+
+    UserManager--> ListingManager: authenticated
+    ListingManager-> UserManager: is authorized?
+
+alt user
+
+    UserManager--> ListingManager: User
+    <-- ListingManager: error
+
+else admin
+
+    UserManager --> ListingManager: Admin
+
+end
+
+ListingManager-> ListingDB: find listing
+
+alt not found 
+
+    ListingDB --> ListingManager: not found error
+    <-- ListingManager: error
+
+else found
+
+    ListingDB --> ListingManager: Listing
+    ListingManager-> ListingDB: Delete/Modify Listing
+
+alt error
+
+    ListingDB --> ListingManager: error
+    <-- ListingManager: error
+
+else success
+
+    ListingDB --> ListingManager: success
+    <-- ListingManager: success
+
+end
+
+end
+
+end
+@enduml
 ```
 
 </details>
