@@ -457,8 +457,6 @@ end
 
 </details>
 
-TODO: add Admin workflow
-
 _Admin modify or delete listing_
 
 ![](https://www.plantuml.com/plantuml/png/ZPB1JiKW44NtynNp0yJzYz6dUKlVqWyWPLf9A2GmBFJh9SME6bZCXeJEkVToCxqMjfdh7i0yuPilxEDsjz5kb2zueq1C3_Va_FfvJk4_rMJlXR9eV45R-OCY-yKokMS0i84n9ku3Zdq0W8X_jMPyWQZ4xX0z6ZEGb7FA01GAYKAVCsQeMgRilrh5th0sG1DsZ7KztExZO8appvUEKdGmBEY4RwyNN7rq6FhzTp5hgkrpJn9ucYFqyL1LZSuhpC-xaFCIi_zIslHSHPR--QKk2vMYC1LqRYlpdpt9SMr7tSCt)
@@ -525,6 +523,81 @@ end
 
 </details>
 
+_Admin modify or delete user_
+
+![](https://www.plantuml.com/plantuml/png/ZPB1QiGW48RlynI-GEXzAUqMSjrZ7y34IIiO1HqBxTDNPi5DCqEQ72J2Dv_pZruBsKnr3J2ycFU2-MQZ_S1yCIC697ow9UUNRrCBPh0p-IzBk0LXyxzN-69ifK-CvETMvbvr0u0DP6AYEqtnJWEOzctrEtylwGTmnVCm_CKmvvG1C1Ji-CaJfDsXba68z4cax7_Q69ZMD3m9dlM_hV7cH5wt-YXaHjZUc3i821WTA9SzJXUp-EYK5p9EZvjTKctCev5n4YrqZ0ESoCRmaP8t8XIZlKgcaG-VOJKQjtFKmjaifSupbdAawemUI1wXb-WNsvThM-eQVW40)
+
+<details>
+<summary>Admin modify or delete user code flow</summary>
+
+```plantuml
+@startuml
+-> UserManager: Delete/Modify user
+activate UserManager
+UserManager-> UserManager: is authenticated?
+activate UserManager
+
+
+alt not authetnicated
+
+    UserManager--> UserManager: not authenticated
+    <-- UserManager: error
+
+else authenticated
+
+    UserManager--> UserManager: authenticated
+    deactivate UserManager
+    UserManager-> UserManager: is authorized?
+    activate UserManager
+
+alt user
+
+    UserManager--> UserManager: User
+    <-- UserManager: error
+
+else admin
+
+    UserManager --> UserManager: Admin
+    deactivate UserManager
+
+end
+
+UserManager-> UserDb: find user
+activate UserDb
+
+alt not found 
+
+    UserDb--> UserManager: not found error
+    <-- UserManager: error
+
+else found
+
+    UserDb--> UserManager: User
+    deactivate UserDb
+    UserManager-> UserDb: Delete/Modify user
+    activate UserDb
+
+alt error
+
+    UserDb--> UserManager: error
+    <-- UserManager: error
+
+else success
+
+    UserDb--> UserManager: success
+    deactivate UserDb
+    <-- UserManager: success
+    deactivate UserManager
+
+end
+
+end
+
+end
+@enduml
+```
+
+</details>
 
 #### User table
 
