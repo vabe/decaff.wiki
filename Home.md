@@ -285,34 +285,124 @@ _Interactions of a User_
 
 TODO: add logged-in user workflow
 
+_Interactions of a Logged-in User_
+
+![image](https://user-images.githubusercontent.com/49696952/196000467-2058ba04-fe9b-4735-8723-fae9bcd4922d.png)
+
+_Buy listing flow_
+<details>
+<summary>Buy listing flow code</summary>
+
 ```plantuml
 @startuml
-Alice -> Bob: Authentication Request
+-> Marketplace: Bu listing
+Marketplace -> Usermanager: is authenticated?
 
-alt successful case
 
-    Bob -> Alice: Authentication Accepted
+alt not authetnicated
 
-else some kind of failure
+    Usermanager --> Marketplace: not authenticated
+    <-- Marketplace: error
 
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
+else authenticated
 
-else Another type of failure
+    Usermanager --> Marketplace: authenticated
+    Marketplace -> Usermanager: is auhorized?
 
-   Bob -> Alice: Please repeat
+alt admin
+
+    Usermanager --> Marketplace: Admin
+    <-- Marketplace: error
+
+else user
+
+    Usermanager --> Marketplace: User
+
+end
+
+Marketplace -> ListingDB: find listing
+
+alt not found 
+
+    ListingDB --> Marketplace: not found error
+    <-- Marketplace: error
+
+else found
+
+    ListingDB --> Marketplace: Listing
+    <-- Marketplace: download
+end
 
 end
 @enduml
 ```
 
-_Interactions of a Logged-in User_
+</details>
+
+![image](https://user-images.githubusercontent.com/49696952/196002430-4c0833d7-1f29-49f2-9af8-b7529f6d391c.png)
+
+_Comment on listing flow_
+<details>
+<summary>Comment on listing flow code</summary>
+``` plantuml
+@startuml
+-> Marketplace: Comment
+Marketplace -> Usermanager: is authenticated?
+
+
+alt not authetnicated
+
+    Usermanager --> Marketplace: not authenticated
+    <-- Marketplace: error
+
+else authenticated
+
+    Usermanager --> Marketplace: authenticated
+    Marketplace -> Usermanager: is auhorized?
+
+alt admin
+
+    Usermanager --> Marketplace: Admin
+    <-- Marketplace: error
+
+else user
+
+    Usermanager --> Marketplace: User
+
+end
+
+Marketplace -> ListingDB: find listing
+
+alt not found 
+
+    ListingDB --> Marketplace: not found error
+    <-- Marketplace: error
+
+else found
+
+    ListingDB --> Marketplace: Listing
+    Marketplace -> ListingDB: add comment
+
+alt error
+
+    ListingDB --> Marketplace: error
+    <-- Marketplace: error
+
+else success
+
+    ListingDB --> Marketplace: success
+    <-- Marketplace: success
+
+end
+
+end
+
+
+end
+@enduml
+```
+
+</details>
 
 TODO: add Admin workflow
 
