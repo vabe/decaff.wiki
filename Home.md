@@ -239,28 +239,45 @@ TODO: add user workflow
 
 ```plantuml
 @startuml
-Alice -> Bob: Authentication Request
+activate Dashboard
+Dashboard -> UserManager : User registration request
+activate UserManager
+UserManager -> UserDb : Check e-mail is exisitng
+activate UserDb
+UserDb --> UserManager
+deactivate UserDb
 
-alt successful case
-
-    Bob -> Alice: Authentication Accepted
-
-else some kind of failure
-
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
-
-else Another type of failure
-
-   Bob -> Alice: Please repeat
-
+alt e-mail is already used
+    UserManager --> Dashboard : Notify failed registration
+else e-mail is not registered
+    UserManager -> UserDb : Save the e-mail and the password
+    activate UserDb
+    UserDb --> UserManager
+    deactivate UserDb
+    UserManager --> Dashboard : Notify successful registration
 end
+
+Dashboard -> UserManager : Login request
+UserManager -> UserDb : Check e-mail and password combination
+activate UserDb
+UserDb --> UserManager
+deactivate UserDb
+
+alt wrong e-mail or password
+    UserManager --> Dashboard : Notify failed login
+else successful login
+    UserManager -> UserManager : Sign in the user
+    activate UserManager
+    UserManager --> Dashboard : Notify successful login
+end
+
+Dashboard -> UserManager : Logout request
+UserManager --> UserManager : Sign out the user
+deactivate UserManager
+UserManager --> Dashboard : Notify logout
+deactivate UserManager
+deactivate Dashboard
+
 @enduml
 ```
 
