@@ -1,404 +1,55 @@
-## Dictionary
-
-- User:
-- Listing: entity listings that a user can browse
-  - CAFF
-  - CIFF
-- Registration:
-- Login:
-- Preview: processed CAFF image in PNG or GIF format
-- Database: (PostGreSQL)
-- Backend: API for User, Listing requests and Auth (N...)
-- Service: CAFF processing (C/C++)
-- Client: web application (Next.js)
-
-## Requirements
-
-The first step during the development phase is to define requirements. Requirements of this document are based on the [assignment description](https://www.crysys.hu/education/VIHIMA06) on the CrySyS website. The project aims to cover the Threat, Risk, Vulnerability Analysis method [based on the lectures](https://edu.vik.bme.hu/pluginfile.php/361791/mod_resource/content/0/01-SecureSoftwareDevelopment.pdf).
-
-### Functional requirements
-
-The system has three different type of User entities: User, Logged-in User and Admin User.
-
-- All Users can list the available Listings and view specific Listing details
-- In addition to these, Logged-in Users can upload new Listings and comment on existing Listings
-- On top of the above, Admin Users can modify and delete resources such as Listings and Users.
-
-The system must be accessible remotely and the processing service must only be accessible over a remote HTTP(S) protocol.
-
-```plantuml
-@startuml
-left to right direction
-"Admin" as Admin
-"Logged-in User" as LoggedInUser
-User --> (list Listings)
-User --> (view Listing)
-LoggedInUser --> (upload Listing)
-LoggedInUser --> (comment on Listing)
-Admin --> (modify resource)
-Admin --> (delete resource)
-(modify resource) --> (Listing)
-(modify resource) --> (User details)
-(delete resource) --> (Listing)
-(delete resource) --> (User details)
-@enduml
-```
-
-### Security requirements and goals
-
-TODO: ZSOMBOR
-
-## Threat assessment
-
-Threat assessment is made up of two main areas: identifying assets and identifying the threats targeting those assets.
-
-### Identifying assets
-
-- physical assets (hardware)
-- human assets (users and operations)
-- logical assets (data and information storage and processing)
-
-Users can interact with the system in 4 main ways:
-
-- list Listing
-- upload Listing
-- view specific Listing
-- comment on Listing
-
-Admins can interact with the system in the following ways in addition to the above-listed options:
-
-- modify listings
-- modify user details
-- delete users
-- delete listing
-
-```plantuml
-@startuml
-left to right direction
-(Authentication) as (AN)
-(Authorisation) as (AZ)
-(Webserver) as (WS)
-(User management) as (UM)
-(Marketplace) as (M)
-
-rectangle userDb {
-  (User details) as (UD)
-}
-
-rectangle marketplaceDb {
-  (Listing) as (L)
-}
-
-rectangle internet {
-  (User) as (U)
-}
-
-U --> WS : HTTP request
-WS --> U : HTTP response
-WS --> AN : Login request
-AN --> WS : Login response
-AN --> UM : User detail request
-UM --> UD : Read
-UD --> UM : Write
-UM --> AN : User detail request
-WS --> UM : Request User activity
-UM --> WS : Allow User activity
-
-WS --> M : CRUD operations
-M --> AZ : Verify User permissions
-AZ --> M : Grant/Deny access
-M --> L : Write
-L --> M : Read
-M --> WS : Response
-
-@enduml
-```
-
-## Architecture
-
-### Structure of the architecture
-
-```plantuml
-@startuml
-left to right direction
-
-interface "List Users" as listUsers
-interface "Create User" as createUser
-interface "View User" as viewUser
-interface "Modify User" as modifyUser
-
-interface "Login" as login
-
-interface "Create Listing" as createListing
-interface "List Listings" as listListing
-interface "Buy Listing" as buyListing
-interface "Comment" as comment
-
-component "deCaff marketplace system" as deCaff {
-  portin p1
-  portin p2
-  portin p3
-  portin p4
-  portin p5
-  portin p6
-  portin p7
-  portin p8
-  portin p9
-  together {
-    component ListingManager
-    component UserManager
-    circle "Permissions" as permission
-    circle "Get ID" as getid
-  }
-  together {
-    component UserDb
-    component ListingDb
-    component Dashboard
-  }
-}
-
-
-listUsers -- p1
-createUser -- p2
-viewUser -- p3
-modifyUser -- p4
-login -- p5
-createListing -- p6
-listListing -- p7
-buyListing -- p8
-comment -- p9
-
-
-UserManager -u- permission
-ListingManager -d-( permission
-
-UserManager -u- getid
-ListingManager -d-( getid
-
-p1 -- UserManager
-p2 -- UserManager
-p3 -- UserManager
-p4 -- UserManager
-
-p5 -- ListingManager
-p6 -- ListingManager
-p7 -- ListingManager
-p8 -- ListingManager
-p9 -- ListingManager
-
-UserManager ..> UserDb
-ListingManager ..> ListingDb
-UserManager ..> Dashboard
-ListingManager ..> Dashboard
-
-@enduml
-```
-
-### Behaviour of the architecture
-
-For modelling the behaviour of the architecture, we used Sequence diagrams. Sequence diagrams can be used to illustrate the behaviour of different components, and provide a basic understanding of the general flow of the application or component.
-
+## Dictionary- User:- Listing: entity listings that a user can browse  - CAFF  - CIFF- Registration:- Login:- Preview: processed CAFF image in PNG or GIF format- Database: (PostGreSQL)- Backend: API for User, Listing requests and Auth (N...)- Service: CAFF processing (C/C++)- Client: web application (Next.js)## RequirementsThe first step during the development phase is to define requirements. Requirements of this document are based on the [assignment description](https://www.crysys.hu/education/VIHIMA06) on the CrySyS website. The project aims to cover the Threat, Risk, Vulnerability Analysis method [based on the lectures](https://edu.vik.bme.hu/pluginfile.php/361791/mod_resource/content/0/01-SecureSoftwareDevelopment.pdf).
+### Functional requirementsThe system has three different type of User entities: User, Logged-in User and Admin User.
+- All Users can list the available Listings and view specific Listing details- In addition to these, Logged-in Users can upload new Listings and comment on existing Listings- On top of the above, Admin Users can modify and delete resources such as Listings and Users.The system must be accessible remotely and the processing service must only be accessible over a remote HTTP(S) protocol.
+```plantuml@startumlleft to right direction"Admin" as Admin"Logged-in User" as LoggedInUserUser --> (list Listings)User --> (view Listing)LoggedInUser --> (upload Listing)LoggedInUser --> (comment on Listing)Admin --> (modify resource)Admin --> (delete resource)(modify resource) --> (Listing)(modify resource) --> (User details)(delete resource) --> (Listing)(delete resource) --> (User details)@enduml```### Security requirements and goalsThe online store is used by registered users and administrators, they provide inputs to the system. As with all user interaction management systems, it is important to monitor the inputs they provide, as we cannot control them.
+The system needs users' data and the analysis and storage of uploaded CAFF and CIFF files. We need to connect users to the images they've upload or purchased, and to the comments on the images and who wrote them.
+The security requirements of the online store as a web app can be divided into 3 big categories: CIA and AAA, which include the following requirements:
+- **Confidentiality**:  - Users' personal data can only be seen by themselves or by administrators  - Users can see all uploaded CAFF and CIFF files, so they can browse between them  - Under the CAFF or CIFF file, everyone can see the corresponding comments- **Integrity**:  - Users can only modify and delete their own personal data  - This also means that individual image files can only be deleted by their owner or an administrator  - Only an administrator can delete a comment  - All registered users can buy from already uploaded images- **Availability**:  - You must be able to purchase image files 24/7 through the webshop- **Authentication**:  - Anyone can browse the available Listings  - Anyone can create a new user account using a registration process  - Only authenticated users can see the "Purchase" button- **Authorization**:  - After successful authentication, users can make a purchase on the webshop  - Only the deletion of comments is tied to an administrator role- **Auditing**:  - The activities of users (including administrators) must be loggedKnowing these, security requirements can be determined: secure data storage, application of appropriate cryptographic procedures, logging and error protection, role-based access protection, user account management, input validation, selection of communication protocols.
+## Threat assessmentThe threat assessment requires first the identification of the assets and then the detection of the dangers lurking in them. In order to identify the assets, we have to go through the use-cases of the system while taking into account the security requirements. We use the STRIDE framework to identify hazards.
+### Determination of AssetsWith the help of the functional and security requirements, we create the data flow diagram of the system and detail the system components. We distinguish three types of assets as a three-layer application:
+- physical assets- human assets- logical assetsUsers appear in 6 use-cases taking security requirements into account:
+1. Uploading an image2. Purchasing and downloading an image3. Modifying data4. writing and reading comments5. Logging in and out6. RegisteringTwo restrictions apply to the user, he must register before logging in, and he must log in before other actions. Based on these, the initial assets can be established: a physical server and database are needed to run the software and store the data, and remote access must be ensured. In this case, there is one type of human asset, the user. Since we want to access the application remotely, we display the store in a browser application. As a first step, we need the part that implements the registration and login: this will store the users' data. For this, we will use an external authentication implementing component, in order to increase security (we don't want to store everything in one place, and an existing and tested solution helps security).
+Users must be able to view and modify their data. In addition, it is necessary to ensure that image files are downloaded and uploaded, and sometimes deleted. An additional logical asset for these functions is the parsing of image files into the appropriate format on the server side so that we can store and display them properly. Connecting users and their image files will be done by another logical asset. Writing and reading the comments is connected to viewing the image files, they are logically assigned to each other, that is, when an image file is fully displayed, the comments will also be visible and another logical asset will handle the purchase here. Incomplete display is also possible when the user browses through all the image files and only a preview is displayed.
+Administrators have a special function: delete comments. Ordinary users do not have the opportunity to do this, so that they cannot manipulate the judgment of each other or their own images.
+This complete description can be seen in the data flow diagram.
+```plantuml@startumlleft to right direction(Authentication) as (AN)(Authorization) as (AZ)(Webserver) as (WS)(User management) as (UM)(Marketplace) as (M)rectangle userDb {  (User details) as (UD)}rectangle marketplaceDb {  (Listing) as (L)}rectangle internet {  (User) as (U)}U --> WS : HTTP requestWS --> U : HTTP responseWS --> AN : Login requestAN --> WS : Login responseAN --> UM : User detail requestUM --> UD : ReadUD --> UM : WriteUM --> AN : User detail requestWS --> UM : Request User activityUM --> WS : Allow User activityWS --> M : CRUD operationsM --> AZ : Verify User permissionsAZ --> M : Grant/Deny accessM --> L : WriteL --> M : ReadM --> WS : Response@enduml```### Determination of Threat ModelWhen determination the threat model, we must take into account the vulnerabilities and weaknesses of each asset. For this, we use the STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) framework.
+To compile the threat model, abuse use-cases must be compiled. After that, it is no longer difficult to assign potential dangers to individual elements of the data flow diagram.
+- **Spoofing**: in this case, the attacker impersonates a registered user or administrator  - The attacker pretends to be an already registered user and wants to delete one or more of his pictures, who is causing him competition  - The attacker pretends to be an already registered user and wants to advertise his image for $0 so he can get it for free  - The attacker pretends to be an administrator and wants to delete negative comments from his pictures  - The attacker impersonates an already registered user and wants to delete his profile in order to eliminate competition  - The attacker pretends to be an administrator and initiates the deletion of users' images or profiles to the server, also with the aim of eliminating competitors- Spoofing can also occur between internal processes: if, due to the large user base, the login is implemented on another physical server or with an external module to increase security, then it can also be impersonated between network requests.  - An attacker - spoofing the component storing users' data - returns "yes" to the question "does it belong to this user", even though the answer would be "no".  - The attacker - impersonating the component storing users' data - returns "yes" to the "Are you an administrator" question, even though the answer would be "no"- **Tampering**: here we have to prepare for the dangers of internal processes, databases and data streams.  - Exploiting an implementation vulnerability, e.g. when using a vulnerable library  - By manipulating the database or data streams, they can enter false prices, transfer the ownership of an image file, modify comments, compress an image file so that it cannot be displayed  - When spoofing network communication, you can label failed authentication as successful  - Raises your rank from ordinary user to administrator level- **Repudiation**: Users or even administrators try to deny their individual actions.  - A malicious admin manipulates the market by deleting image files or comments, but tries to claim it's a system error or some other reason, but it wasn't him- **Information disclosure**: Data is read to the attacker that he has no right to see.  - The attacker queries the contents of the entire database with targeted harmful input (for example, when searching, uploading a file, registering or logging in, writing a comment)  - By exploiting a system misconfiguration or a vulnerable library, an attacker can read the personal data of other users- **Denial of Service**: One or all components of the system become unavailable.  - The attacker does not want others to be able to upload an image, so he makes a large number of requests to the system to make it unavailable to others, so only he can sell an image  - The attacker does not want anyone else to be able to buy images, so he makes the login unavailable for a while, also with a large number of requests, or with incorrect input that can destroy the system- **Elevation of Privilege**: when someone wants to gain administrator (or other higher) privileges.  - Mentioned as the last point of the Tampering section: Raises your own rank from ordinary user to administrator level### Required Security FunctionalitiesIn order to meet security requirements, multiple security functionalities must be designed, implemented and tested. The list of required security functionality can be obtained by analyzing the security requirements and abuse use-cases:
+- To use the webshop, a registration and authentication interface must be provided. Authentication on webshops is done with a standard username/email address - password pair.- Users have two roles: regular user and administrator. Some activities can only be performed by certain user roles, so we need to make sure of the rights before each request- Administrators are not bound by any restrictions, so logging is important for their accountability- User data is stored securely and encrypted before channel transmission. If possible, the channel itself is also encrypted (https), and we put the passwords in their database using the appropriate cryptographic procedures- In all cases, users' inputs are validated and only safe, already tested libraries are used- We do not show the user any errors in the system, we only inform that a certain function is currently unavailable## Architecture### Structure of the architecture```plantuml@startumlleft to right directioninterface "List Users" as listUsersinterface "Create User" as createUserinterface "View User" as viewUserinterface "Modify User" as modifyUserinterface "Login" as logininterface "Create Listing" as createListinginterface "List Listings" as listListinginterface "Buy Listing" as buyListinginterface "Comment" as commentcomponent "deCaff marketplace system" as deCaff {  portin p1  portin p2  portin p3  portin p4  portin p5  portin p6  portin p7  portin p8  portin p9  together {    component ListingManager    component UserManager    circle "Permissions" as permission    circle "Get ID" as getid  }  together {    component UserDb    component ListingDb    component Dashboard  }}listUsers -- p1createUser -- p2viewUser -- p3modifyUser -- p4login -- p5createListing -- p6listListing -- p7buyListing -- p8comment -- p9UserManager -u- permissionListingManager -d-( permissionUserManager -u- getidListingManager -d-( getidp1 -- UserManagerp2 -- UserManagerp3 -- UserManagerp4 -- UserManagerp5 -- ListingManagerp6 -- ListingManagerp7 -- ListingManagerp8 -- ListingManagerp9 -- ListingManagerUserManager ..> UserDbListingManager ..> ListingDbUserManager ..> DashboardListingManager ..> Dashboard@enduml```### Behaviour of the architectureFor modelling the behaviour of the architecture, we used Sequence diagrams. Sequence diagrams can be used to illustrate the behaviour of different components, and provide a basic understanding of the general flow of the application or component.
 The system has three distinct behavioural differences, depending on who's viewing the applciation:
-
-1. **Users** can query Listings, view individual Listing items, but cannot modify or comment on them
-2. **Logged-in Users** -in addition to all the options a User is allowed to do- can create new Listings and comment on existing ones.
-3. **Admins** on top of all the Logged-in User privileges, Admins can modify and delete both Listings and Users.
-
-TODO: add user workflow
-
-```plantuml
-@startuml
-Alice -> Bob: Authentication Request
-
-alt successful case
-
-    Bob -> Alice: Authentication Accepted
-
-else some kind of failure
-
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
-
-else Another type of failure
-
-   Bob -> Alice: Please repeat
-
-end
-@enduml
-```
-
-_Interactions of a User_
-
-TODO: add logged-in user workflow
-
-```plantuml
-@startuml
-Alice -> Bob: Authentication Request
-
-alt successful case
-
-    Bob -> Alice: Authentication Accepted
-
-else some kind of failure
-
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
-
-else Another type of failure
-
-   Bob -> Alice: Please repeat
-
-end
-@enduml
-```
-
-_Interactions of a Logged-in User_
-
-TODO: add Admin workflow
-
-```plantuml
-@startuml
-Alice -> Bob: Authentication Request
-
-alt successful case
-
-    Bob -> Alice: Authentication Accepted
-
-else some kind of failure
-
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
-
-else Another type of failure
-
-   Bob -> Alice: Please repeat
-
-end
-@enduml
-```
-
-_Interactions of an Admin_
-
-#### User table
-
-| id  | name          | email                 | password   |
+1. **Users** can query Listings, view individual Listing items, but cannot modify or comment on them2. **Logged-in Users** -in addition to all the options a User is allowed to do- can create new Listings and comment on existing ones.3. **Admins** on top of all the Logged-in User privileges, Admins can modify and delete both Listings and Users.TODO: add user workflow
+```plantuml@startumlAlice -> Bob: Authentication Requestalt successful case    Bob -> Alice: Authentication Acceptedelse some kind of failure    Bob -> Alice: Authentication Failure    group My own label    Alice -> Log : Log attack start        loop 1000 times            Alice -> Bob: DNS Attack        end    Alice -> Log : Log attack end    endelse Another type of failure   Bob -> Alice: Please repeatend@enduml```_Interactions of a User_TODO: add logged-in user workflow
+```plantuml@startumlAlice -> Bob: Authentication Requestalt successful case    Bob -> Alice: Authentication Acceptedelse some kind of failure    Bob -> Alice: Authentication Failure    group My own label    Alice -> Log : Log attack start        loop 1000 times            Alice -> Bob: DNS Attack        end    Alice -> Log : Log attack end    endelse Another type of failure   Bob -> Alice: Please repeatend@enduml```_Interactions of a Logged-in User_TODO: add Admin workflow
+```plantuml@startumlAlice -> Bob: Authentication Requestalt successful case    Bob -> Alice: Authentication Acceptedelse some kind of failure    Bob -> Alice: Authentication Failure    group My own label    Alice -> Log : Log attack start        loop 1000 times            Alice -> Bob: DNS Attack        end    Alice -> Log : Log attack end    endelse Another type of failure   Bob -> Alice: Please repeatend@enduml```_Interactions of an Admin_#### User table| id  | name          | email                 | password   |
 | --- | ------------- | --------------------- | ---------- |
 | 0   | John O'Leary  | john.oleary@gmail.com | asd876ds   |
 | 1   | Claire Davis  | clairedavis@gmail.com | dfgdfg988d |
 | 2   | Roger Stephen | roger43@gmail.com     | sdfsdf66   |
-
-#### Listing table
-
-| id  | userId | mediaId | comments |
+#### Listing table| id  | userId | mediaId | comments |
 | --- | ------ | ------- | -------- |
 | 0   | user1  | media0  | []       |
 | 1   | user2  | media1  | []       |
 | 2   | user3  | media2  | []       |
-
-#### Media table
-
-| id  | name      | type | location                  |
+#### Media table| id  | name      | type | location                  |
 | --- | --------- | ---- | ------------------------- |
 | 0   | asd.caff  | caff | s3://asdasd.com/asd.caff  |
 | 1   | asd2.ciff | ciff | s3://asdasd.com/asd2.ciff |
 | 2   | asd3.caff | caff | s3://asdasd.com/asd3.caff |
-
-#### Comment table
-
-| id  | userId | content |
+#### Comment table| id  | userId | content |
 | --- | ------ | ------- |
 | 0   | user1  | media0  |
 | 1   | user2  | media1  |
 | 2   | user3  | media2  |
-
-#### Role table
-
-| id  | name         |
+#### Role table| id  | name         |
 | --- | ------------ |
 | 0   | ROLE_ADMIN   |
 | 1   | ROLE_PEASANT |
-
-#### Role mapping table
-
-| id  | userId | roleId |
+#### Role mapping table| id  | userId | roleId |
 | --- | ------ | ------ |
 | 0   | user1  | role0  |
 | 1   | user2  | role1  |
-
-## Testing
-
-### Unit
-
-- CAFF conversion
-  - corrupt file
-  - schema not matching
-  - correct output
-  - multiple frames
-- CIFF conversion
-  - corrupt file
-  - schema not matching
-  - correct output
-- Comments
-  - remove special characters
-  - Comment can be added to Listing
-  - Added comment has User ID reference
-  - Added comment has Listing ID reference
-- Login
-  - incorrect password
-  - unknown email
-  - successful login
-  - token created (?)
-- Logout
-  - session ended
-
-### Integration
-
--
-
-### E2E
-
-- User navigates to website
-  - start browsing images
-  - tries to upload image
-  -
-
-## Meeting notes
-
-Online gallery for CAFF images
-
-- upload
-- download
-- search
-- comment section
-- preview of CAFF images
-
-Users
-
-- log in
-- log out
-- registration
-- types
-  - normal user
-  - admin user
-
-Admin user can modify User and Listing details
-
+## Testing### Unit- CAFF conversion  - corrupt file  - schema not matching  - correct output  - multiple frames- CIFF conversion  - corrupt file  - schema not matching  - correct output- Comments  - remove special characters  - Comment can be added to Listing  - Added comment has User ID reference  - Added comment has Listing ID reference- Login  - incorrect password  - unknown email  - successful login  - token created (?)- Logout  - session ended### Integration-
+### E2E- User navigates to website  - start browsing images  - tries to upload image  -## Meeting notesOnline gallery for CAFF images
+- upload- download- search- comment section- preview of CAFF imagesUsers
+- log in- log out- registration- types  - normal user  - admin userAdmin user can modify User and Listing details
 https://www.postgresql.org/
