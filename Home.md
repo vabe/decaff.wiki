@@ -345,6 +345,54 @@ end
 
 _Interactions of an Admin_
 
+![seq-upload-listing](https://user-images.githubusercontent.com/3056548/195998612-98d09cec-fdcc-4f46-8d3c-52324eafe3cc.png)
+
+_Listing upload flow_
+<details>
+<summary>Listing upload flow code</summary>
+
+```plantuml
+@startuml
+-> ListingManager : View Listings
+activate ListingManager
+
+alt not authenticated user
+    ListingManager-> UserManager : is authenticated?
+    activate UserManager
+    UserManager --> ListingManager : not authenticated
+    deactivate UserManager
+
+else authenticated user
+    ListingManager-> UserManager : is authenticated?
+    activate UserManager
+    UserManager --> ListingManager : authenticated
+    deactivate UserManager
+
+    alt unsuccessful upload
+    ListingManager -> ListingManager : upload Listing
+    activate ListingManager
+    ListingManager --> ListingManager : unsuccessful upload
+    deactivate ListingManager
+    <-- ListingManager : error
+    else successful upload
+    <-- ListingManager
+    ListingManager -> ListingManager : upload Listing
+    activate ListingManager
+    ListingManager --> ListingManager : successful upload
+    deactivate ListingManager
+    ListingManager -> ListingDb : persist new Listing
+    activate ListingDb
+    ListingDb --> ListingManager
+    deactivate ListingDb
+    <-- ListingManager
+    deactivate ListingManager
+    end
+end
+@enduml
+```
+
+</details>
+
 #### User table
 
 | id  | name          | email                 | password   |
