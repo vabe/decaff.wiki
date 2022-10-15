@@ -235,7 +235,12 @@ The system has three distinct behavioural differences, depending on who's viewin
 2. **Logged-in Users** -in addition to all the options a User is allowed to do- can create new Listings and comment on existing ones.
 3. **Admins** on top of all the Logged-in User privileges, Admins can modify and delete both Listings and Users.
 
-TODO: add user workflow
+_Authentication flow_
+
+![image](https://user-images.githubusercontent.com/49696952/196003478-fee8abdb-e402-4121-9d8b-1b0605cef090.png)
+
+<details>
+<summary>Authentication flow code</summary>
 
 ```plantuml
 @startuml
@@ -281,165 +286,12 @@ deactivate Dashboard
 @enduml
 ```
 
-_Interactions of a User_
-
-TODO: add logged-in user workflow
-
-_Interactions of a Logged-in User_
-
-![image](https://user-images.githubusercontent.com/49696952/196000467-2058ba04-fe9b-4735-8723-fae9bcd4922d.png)
-
-_Buy listing flow_
-<details>
-<summary>Buy listing flow code</summary>
-
-```plantuml
-@startuml
--> Marketplace: Bu listing
-Marketplace -> Usermanager: is authenticated?
-
-
-alt not authetnicated
-
-    Usermanager --> Marketplace: not authenticated
-    <-- Marketplace: error
-
-else authenticated
-
-    Usermanager --> Marketplace: authenticated
-    Marketplace -> Usermanager: is auhorized?
-
-alt admin
-
-    Usermanager --> Marketplace: Admin
-    <-- Marketplace: error
-
-else user
-
-    Usermanager --> Marketplace: User
-
-end
-
-Marketplace -> ListingDB: find listing
-
-alt not found 
-
-    ListingDB --> Marketplace: not found error
-    <-- Marketplace: error
-
-else found
-
-    ListingDB --> Marketplace: Listing
-    <-- Marketplace: download
-end
-
-end
-@enduml
-```
-
 </details>
 
-![image](https://user-images.githubusercontent.com/49696952/196002430-4c0833d7-1f29-49f2-9af8-b7529f6d391c.png)
-
-_Comment on listing flow_
-
-<details>
-<summary>Comment on listing flow code</summary>
-
-```plantuml
-@startuml
--> Marketplace: Comment
-Marketplace -> Usermanager: is authenticated?
-
-
-alt not authetnicated
-
-    Usermanager --> Marketplace: not authenticated
-    <-- Marketplace: error
-
-else authenticated
-
-    Usermanager --> Marketplace: authenticated
-    Marketplace -> Usermanager: is auhorized?
-
-alt admin
-
-    Usermanager --> Marketplace: Admin
-    <-- Marketplace: error
-
-else user
-
-    Usermanager --> Marketplace: User
-
-end
-
-Marketplace -> ListingDB: find listing
-
-alt not found 
-
-    ListingDB --> Marketplace: not found error
-    <-- Marketplace: error
-
-else found
-
-    ListingDB --> Marketplace: Listing
-    Marketplace -> ListingDB: add comment
-
-alt error
-
-    ListingDB --> Marketplace: error
-    <-- Marketplace: error
-
-else success
-
-    ListingDB --> Marketplace: success
-    <-- Marketplace: success
-
-end
-
-end
-
-
-end
-@enduml
-```
-
-</details>
-
-TODO: add Admin workflow
-
-```plantuml
-@startuml
-Alice -> Bob: Authentication Request
-
-alt successful case
-
-    Bob -> Alice: Authentication Accepted
-
-else some kind of failure
-
-    Bob -> Alice: Authentication Failure
-    group My own label
-    Alice -> Log : Log attack start
-        loop 1000 times
-            Alice -> Bob: DNS Attack
-        end
-    Alice -> Log : Log attack end
-    end
-
-else Another type of failure
-
-   Bob -> Alice: Please repeat
-
-end
-@enduml
-```
-
-_Interactions of an Admin_
+_Listing upload flow_
 
 ![seq-upload-listing](https://user-images.githubusercontent.com/3056548/195998612-98d09cec-fdcc-4f46-8d3c-52324eafe3cc.png)
 
-_Listing upload flow_
 <details>
 <summary>Listing upload flow code</summary>
 
@@ -484,6 +336,143 @@ end
 ```
 
 </details>
+
+_Buy listing flow_
+
+![image](https://user-images.githubusercontent.com/49696952/196002996-65d334a5-d83f-4f4c-9185-30ffe9b53282.png)
+
+<details>
+<summary>Buy listing flow code</summary>
+
+```plantuml
+@startuml
+-> ListingManager: Buy listing
+ListingManager-> UserManager: is authenticated?
+
+
+alt not authetnicated
+
+    UserManager--> ListingManager: not authenticated
+    <-- ListingManager: error
+
+else authenticated
+
+    UserManager--> ListingManager: authenticated
+    ListingManager-> UserManager: is auhorized?
+
+alt admin
+
+    UserManager--> ListingManager: Admin
+    <-- ListingManager: error
+
+else user
+
+    UserManager --> ListingManager: User
+
+end
+
+ListingManager-> ListingDB: find listing
+
+alt not found 
+
+    ListingDB --> ListingManager: not found error
+    <-- ListingManager: error
+
+else found
+
+    ListingDB --> ListingManager: Listing
+    <-- ListingManager: download
+
+end
+
+end
+@enduml
+```
+
+</details>
+
+_Comment on listing flow_
+
+![image](https://user-images.githubusercontent.com/49696952/196002905-7c946df5-00e2-4242-a4c8-e467074a77b7.png)
+
+<details>
+<summary>Comment on listing flow code</summary>
+
+```plantuml
+@startuml
+-> ListingManager: Comment
+ListingManager-> UserManager: is authenticated?
+
+
+alt not authetnicated
+
+    UserManager--> ListingManager: not authenticated
+    <-- ListingManager: error
+
+else authenticated
+
+    UserManager--> ListingManager: authenticated
+    ListingManager-> UserManager: is auhorized?
+
+alt admin
+
+    UserManager--> ListingManager: Admin
+    <-- ListingManager: error
+
+else user
+
+    UserManager --> ListingManager: User
+
+end
+
+ListingManager-> ListingDB: find listing
+
+alt not found 
+
+    ListingDB --> ListingManager: not found error
+    <-- ListingManager: error
+
+else found
+
+    ListingDB --> ListingManager: Listing
+    ListingManager-> ListingDB: add comment
+
+alt error
+
+    ListingDB --> ListingManager: error
+    <-- ListingManager: error
+
+else success
+
+    ListingDB --> ListingManager: success
+    <-- ListingManager: success
+
+end
+
+end
+
+end
+@enduml
+```
+
+</details>
+
+TODO: add Admin workflow
+
+_Interactions of an Admin_
+
+TODO: add image
+
+<details>
+<summary>text summary</summary>
+
+```plantuml
+TODO: add uml code here
+
+```
+
+</details>
+
 
 #### User table
 
