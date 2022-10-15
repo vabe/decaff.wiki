@@ -85,14 +85,15 @@ With the help of the functional and security requirements, we create the data fl
 - human assets
 - logical assets
 
-Users appear in 6 use-cases taking security requirements into account:
+Users appear in 7 use-cases taking security requirements into account:
 
 1. Uploading an image
-2. Purchasing and downloading an image
-3. Modifying data
-4. writing and reading comments
-5. Logging in and out
-6. Registering
+2. Browse images
+3. Purchasing and downloading an image
+4. Modifying data
+5. writing and reading comments
+6. Logging in and out
+7. Registering
 
 Two restrictions apply to the user, he must register before logging in, and he must log in before other actions. Based on these, the initial assets can be established: a physical server and database are needed to run the software and store the data, and remote access must be ensured. In this case, there is one type of human asset, the user. Since we want to access the application remotely, we display the store in a browser application. As a first step, we need the part that implements the registration and login: this will store the users' data. For this, we will use an external authentication implementing component, in order to increase security (we don't want to store everything in one place, and an existing and tested solution helps security).
 
