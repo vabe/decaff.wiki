@@ -89,47 +89,8 @@ Users must be able to view and modify their data. In addition, it is necessary t
 Administrators have a special function: delete comments. Ordinary users do not have the opportunity to do this, so that they cannot manipulate the judgment of each other or their own images.
 This complete description can be seen in the data flow diagram.
 
-```plantuml
-@startuml
-left to right direction
-(Authentication) as (AN)
-(Authorization) as (AZ)
-(Webserver) as (WS)
-(User management) as (UM)
-(Marketplace) as (M)
+![data-flow drawio](https://user-images.githubusercontent.com/3056548/195996831-8db70e4e-57b5-4beb-ba07-4d17062b852b.png)
 
-rectangle userDb {
-  (User details) as (UD)
-}
-
-rectangle marketplaceDb {
-  (Listing) as (L)
-}
-
-rectangle internet {
-  (User) as (U)
-}
-
-U --> WS : HTTP request
-WS --> U : HTTP response
-WS --> AN : Login request
-AN --> WS : Login response
-AN --> UM : User detail request
-UM --> UD : Read
-UD --> UM : Write
-UM --> AN : User detail request
-WS --> UM : Request User activity
-UM --> WS : Allow User activity
-
-WS --> M : CRUD operations
-M --> AZ : Verify User permissions
-AZ --> M : Grant/Deny access
-M --> L : Write
-L --> M : Read
-M --> WS : Response
-
-@enduml
-```
 
 ### Determination of Threat Model
 
