@@ -58,11 +58,20 @@ For static analysis, we used [SonarLint](https://www.sonarsource.com/products/so
 
 In addition, we also set up ESLint with additional [prettier](https://prettier.io/) support. [ESLint](https://eslint.org/) statically analyses the codebase to find issues during and after development. With around 30 million weekly downloads, this solution can be considered an industry-standard. Most of the frameworks we decided to use for this project have their own predefined ESLint rules and configurations. ESLint
 
-### Dynamic analysis
+We also set up [SonarQube](https://www.sonarqube.org/) to test the front- and backend applications. After successful configuration and runs, we found that the backend had some issues that we previously did not see, but thankfully barring one, all of them were due to unused variables. We removed all unused variables and then the code smells improved significantly:
+![backend-code-smells](https://user-images.githubusercontent.com/3056548/205467108-50256278-2347-457d-92e1-f30c9d2d66c3.png)
 
-TODO
+It also showed a potential issue with the `storage` length not defined, but NestJS provides another option outside of this very module that is responsible for handling file size limitations. So this error can be considered non-threatening.
+![backend-storage](https://user-images.githubusercontent.com/3056548/205467097-d4173fad-269f-48db-8097-7ab58ef8bfa7.png)
 
-### Manual testing
+Then we ran SonarQube for the frontend application as well, and found that initially it had a bit more issues.
+![frontend-before](https://user-images.githubusercontent.com/3056548/205467102-b18de4f7-a9b9-4eaa-a275-55ce74ec8e73.png)
+
+However, upon investigations we found that both of the issues below are caused by the auto-generated mock server file that is only used in development and is not part of the code that we wrote. So with an asterisk, we can also consider this issue non-threatening.
+![frontend-mock-error-ignore](https://user-images.githubusercontent.com/3056548/205467103-1267afa5-3deb-4aed-ad41-2fe36bbf1f1d.png)
+![frontend-mock-error-ignore-2](https://user-images.githubusercontent.com/3056548/205467104-43c8e266-837f-4577-916e-63fc6c34f1ec.png)
+
+### Dynamic analysis and Integrated testing
 
 #### Parser
 
@@ -83,7 +92,7 @@ The backend has been tested using a combination of the integrated [Swagger](http
 
 The frontend has been tested using a number of different user inputs as well as the mocking server.
 
-### Integrated testing
+#### Entire system
 
 Each component has been tested separately on its own as well as in conjunction, all them running at the same time.
 
