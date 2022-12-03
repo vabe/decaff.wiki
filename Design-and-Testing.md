@@ -95,11 +95,15 @@ We defined a heap of user flows that could be reached by anyone using the applic
 
 Increasing capabilities mean that if a User can do something, then all "higher levels" can also do that same thing. This however, is not true in the other direction: if a "Level 3" (Admin) User can do something, that does not mean that a "Level 1" User will be able to do it.
 
+#### User
+
 According to the [Functional requirements](wiki/Home) defined in the Home page of this Wiki, the User (who is not yet logged in) can list the Listings and view individual Listing items. If they want to have access to more features, they can Register.
 
 After successful registration, a verification email is sent out to the provided email address. More information about the email verification can be found in the [NestJS backend](#nestjs-backend) section.
 
 > Tested the register functionality with different users, different email addresses and names. Also tested the verification process on different accounts, different email addresses ([temporary](https://temp-mail.org/en/) and Gmail), tested the JWT token validation, and validated the changes from the connected database.
+
+#### Logged-in User
 
 Once the user created an account, they can log in using the provided credentials.
 
@@ -160,3 +164,46 @@ Finally, logged-in users can modify their own data.
 > - only logged-in users can see their Account
 > - only logged-in users can modify their Account
 > - users can only modify their own details
+
+#### Admin user
+
+On top of the Logged-in User permissions, the Admin user has the following enabled:
+
+- modify Listing
+- delete Listing
+- delete Comment
+- modify User
+- delete User
+
+> Tested:
+>
+> - only Admin user can modify Listing
+>   - frontend does not show the Edit button
+>   - frontend does not show the Edit page
+>   - backend does not allow the Edit operation
+>   - backend does not allow updating the Listing
+> - only Admin user can delete Listing
+>   - frontend does not show the Delete button
+>   - backend does not allow the Delete operation
+> - only Admin user can delete Comment
+>   - frontend does not show the Delete button
+>   - backend does not allow the Delete operation
+> - only Admin user can modify User
+>   - frontend does not show the Modify button
+>   - frontend does not show the Modify page
+>   - backend does not allow the Modify operation
+>   - backend does not allow querying other Users
+>   - backend does not allow updating other Users
+> - only Admin user can delete User
+>   - frontend does not show the Delete button
+>   - backend does not allow querying other Users
+>   - backend does not allow deleting other Users
+
+## Contribution
+
+| Neptun | Name                  | Contribution |
+| ------ | --------------------- | ------------ |
+| A1D4QD | Sipula László Márk    | 25           |
+| AKCJOP | Varga Zsombor         | 25           |
+| CHDV2A | Valent Bence          | 25           |
+| YJF7EO | Harmat Dominik Adrián | 25           |
