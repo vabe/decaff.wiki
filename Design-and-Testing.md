@@ -28,7 +28,7 @@ TODO Prisma
 
 #### Passport (authn + authz, email verification)
 
-TODO
+![MicrosoftTeams-image (8)](https://user-images.githubusercontent.com/3056548/205463618-423949f4-95d6-4e17-9dcc-0e220ef048db.png)
 
 #### File upload
 
