@@ -80,8 +80,8 @@ The parser has been tested with all of the provided 3 test files - they can be f
 In addition to the original, correct files, we tried generating a number of additional test files that were used to test the robustness of the parser solution.
 
 - special characters in the filename
-- incorrect number of blocks in the filename
-- incorrect numeber of fields within a block
+- incorrect number of blocks in the file
+- incorrect number of fields within a block
 - TODO
 
 #### Backend
