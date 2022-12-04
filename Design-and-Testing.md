@@ -99,7 +99,9 @@ In addition to the original, correct files, we tried generating a number of addi
 - special characters in the filename
 - incorrect number of blocks in the file
 - incorrect number of fields within a block
-- TODO
+- incorrect magic field in CAFF
+- incorrect magic field in CIFF
+- incorrect lengths
 
 #### Backend
 
