@@ -26,13 +26,17 @@ TODO
 
 TODO Prisma
 
+![image](https://user-images.githubusercontent.com/3056548/205467347-ff04e2a9-f48d-4678-9479-deac32dcba71.png)
+
 #### Passport (authn + authz, email verification)
+
+TODO jwt, salt, validation,
 
 ![MicrosoftTeams-image (8)](https://user-images.githubusercontent.com/3056548/205463618-423949f4-95d6-4e17-9dcc-0e220ef048db.png)
 
 #### File upload
 
-TODO
+TODO multer, validators, validation, custom file processing, errors
 
 ### NextJS frontend
 
